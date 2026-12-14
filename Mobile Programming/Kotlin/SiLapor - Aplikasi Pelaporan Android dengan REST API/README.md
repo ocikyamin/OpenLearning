@@ -139,10 +139,6 @@
 |---|---|---|
 | <img src="assets/mockups/M07_form_tambah.png" width="240" alt="Form tambah laporan"> | <img src="assets/mockups/M09_detail_laporan.png" width="240" alt="Detail laporan"> | <img src="assets/mockups/M10_konfirmasi_hapus.png" width="240" alt="Dialog konfirmasi hapus"> |
 
----
-
-<div align="center">
-
-**Author:** Abdul Yamin, S.Pd., M.Kom
-
-</div>
+<p align="center">
+  <img src="assets/images/Footer_SiLapor.svg" width="100%" alt="Footer SiLapor — disusun oleh Abdul Yamin, S.Pd., M.Kom">
+</p>
