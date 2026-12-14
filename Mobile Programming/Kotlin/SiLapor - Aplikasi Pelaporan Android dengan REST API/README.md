@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/Cover_SiLapor.svg" width="100%" alt="Cover SiLapor — Aplikasi Pelaporan Android dengan REST API PHP &amp; MySQL">
+</p>
+
 # SiLapor: Aplikasi Pelaporan Android dengan REST API PHP & MySQL
 
 > Aplikasi pelaporan mobile end-to-end: **Android (Kotlin + Retrofit)** terhubung ke **REST API PHP + MySQL**.

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" role="img" aria-labelledby="footerTitle footerDesc">
+  <title id="footerTitle">Footer SiLapor — Abdul Yamin, S.Pd., M.Kom</title>
+  <desc id="footerDesc">Footer dekoratif dengan gelombang maroon, aksen kuning emas, dan nama penulis.</desc>
+
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4E1013"/>
+      <stop offset="0.55" stop-color="#7B1E1E"/>
+      <stop offset="1" stop-color="#26090B"/>
+    </linearGradient>
+    <radialGradient id="fGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD700" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFD700" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE98A"/>
+      <stop offset="0.5" stop-color="#FFD700"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </linearGradient>
+    <pattern id="fGrid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <clipPath id="footerClip">
+      <rect x="20" y="20" width="1560" height="320" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <rect x="20" y="20" width="1560" height="320" fill="url(#fBg)"/>
+    <rect x="20" y="20" width="1560" height="320" fill="url(#fGrid)"/>
+    <ellipse cx="800" cy="120" rx="520" ry="210" fill="url(#fGlow)"/>
+
+    <g fill="#FFFFFF" opacity="0.1">
+      <circle cx="252" cy="118" r="3"/>
+      <circle cx="1372" cy="146" r="4"/>
+      <circle cx="332" cy="208" r="2"/>
+      <circle cx="1240" cy="84" r="2.5"/>
+    </g>
+
+    <!-- meta -->
+    <text x="64" y="66" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="4" fill="#FFD700" fill-opacity="0.62">MODUL PRAKTIKUM</text>
+    <text x="1536" y="66" text-anchor="end" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="4" fill="#FFD700" fill-opacity="0.62">EDISI 2026</text>
+
+    <!-- ornament -->
+    <g stroke="url(#fGold)" stroke-width="2" stroke-linecap="round">
+      <line x1="756" y1="82" x2="788" y2="82"/>
+      <line x1="812" y1="82" x2="844" y2="82"/>
+    </g>
+    <circle cx="800" cy="82" r="4" fill="url(#fGold)"/>
+
+    <!-- content -->
+    <text x="800" y="120" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#FFD700" fill-opacity="0.85">DISUSUN OLEH</text>
+    <text x="800" y="168" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">Abdul Yamin, S.Pd., M.Kom</text>
+    <text x="800" y="204" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#FFFFFF" fill-opacity="0.6">SiLapor · Aplikasi Pelaporan Android dengan REST API</text>
+
+    <g stroke="url(#fGold)" stroke-opacity="0.55" stroke-width="1.5">
+      <line x1="720" y1="228" x2="884" y2="228"/>
+    </g>
+    <path d="M800 222l6 6-6 6-6-6z" fill="url(#fGold)" fill-opacity="0.85"/>
+
+    <!-- waves -->
+    <path d="M20 250 C180 210 320 290 480 266 C640 242 760 194 920 224 C1080 254 1200 304 1360 274 C1460 256 1530 240 1580 250 V340 H20 Z" fill="#8E2A2A" opacity="0.38"/>
+    <path d="M20 250 C180 210 320 290 480 266 C640 242 760 194 920 224 C1080 254 1200 304 1360 274 C1460 256 1530 240 1580 250" fill="none" stroke="#FFD700" stroke-opacity="0.45" stroke-width="1.6"/>
+    <path d="M20 280 C200 248 360 304 540 284 C720 264 860 226 1040 250 C1220 274 1360 310 1580 280 V340 H20 Z" fill="#FFD700" opacity="0.08"/>
+    <path d="M20 310 C220 286 400 326 600 310 C800 294 960 268 1160 292 C1340 314 1460 332 1580 310 V340 H20 Z" fill="#1F0708" opacity="0.8"/>
+    <path d="M20 310 C220 286 400 326 600 310 C800 294 960 268 1160 292 C1340 314 1460 332 1580 310" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+  </g>
+
+  <rect x="20" y="20" width="1560" height="320" rx="28" fill="none" stroke="url(#fGold)" stroke-width="2"/>
+  <rect x="32" y="32" width="1536" height="296" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <g fill="none" stroke="#FFD700" stroke-width="2" stroke-opacity="0.65">
+    <path d="M52 92V52H92"/>
+    <path d="M1508 52H1548V92"/>
+    <path d="M1548 268V308H1508"/>
+    <path d="M92 308H52V268"/>
+  </g>
+</svg>

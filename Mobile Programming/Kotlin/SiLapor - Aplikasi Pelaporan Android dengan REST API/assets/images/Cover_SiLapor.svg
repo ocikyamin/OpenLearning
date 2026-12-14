@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="coverTitle coverDesc">
+  <title id="coverTitle">Cover SiLapor — Aplikasi Pelaporan Android dengan REST API</title>
+  <desc id="coverDesc">Cover futuristik bernuansa maroon, kuning emas, dan putih dengan ilustrasi ponsel, endpoint REST API, dan identitas penulis Abdul Yamin, S.Pd., M.Kom.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4E1013"/>
+      <stop offset="0.52" stop-color="#7B1E1E"/>
+      <stop offset="1" stop-color="#26090B"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD700" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#FFD700" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFD700" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMaroon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#C05A5A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#C05A5A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C2"/>
+      <stop offset="0.45" stop-color="#FFD700"/>
+      <stop offset="1" stop-color="#D4A017"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE98A"/>
+      <stop offset="0.5" stop-color="#FFD700"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A0B0D" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#4A0F12" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/>
+      <feOffset dx="0" dy="10" result="o"/>
+      <feComponentTransfer in="o" result="t">
+        <feFuncA type="linear" slope="0.55"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="t"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="frameClip">
+      <rect x="20" y="20" width="1560" height="860" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <rect x="20" y="20" width="1560" height="860" fill="url(#bg)"/>
+    <rect x="20" y="20" width="1560" height="860" fill="url(#grid)"/>
+
+    <ellipse cx="1240" cy="430" rx="560" ry="460" fill="url(#glowGold)"/>
+    <ellipse cx="1180" cy="720" rx="380" ry="280" fill="url(#glowMaroon)"/>
+    <ellipse cx="330" cy="760" rx="420" ry="240" fill="url(#glowGold)" opacity="0.35"/>
+
+    <circle cx="1268" cy="470" r="352" fill="none" stroke="#FFD700" stroke-opacity="0.14" stroke-dasharray="3 13"/>
+    <circle cx="1268" cy="470" r="410" fill="none" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    <circle cx="1500" cy="96" r="230" fill="none" stroke="#FFD700" stroke-opacity="0.08"/>
+
+    <g fill="none" stroke="#FFD700" stroke-opacity="0.3" stroke-width="1.6">
+      <path d="M72 630H300L356 574H470"/>
+      <path d="M1528 372H1402L1360 330"/>
+    </g>
+    <g fill="#FFD700" opacity="0.55">
+      <circle cx="470" cy="574" r="4"/>
+      <circle cx="1360" cy="330" r="4"/>
+    </g>
+
+    <g fill="#FFFFFF" opacity="0.13">
+      <circle cx="612" cy="168" r="3"/>
+      <circle cx="520" cy="732" r="4"/>
+      <circle cx="972" cy="94" r="2.5"/>
+      <circle cx="1438" cy="612" r="5"/>
+      <circle cx="866" cy="782" r="2"/>
+      <circle cx="1044" cy="822" r="3"/>
+    </g>
+
+    <!-- Header label -->
+    <rect x="116" y="101" width="46" height="3" rx="1.5" fill="url(#goldStroke)"/>
+    <text x="180" y="110" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4" fill="#FFFFFF" fill-opacity="0.72">MODUL PRAKTIKUM · 2026</text>
+
+    <!-- Title -->
+    <g filter="url(#softGlow)">
+      <text x="110" y="312" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="800" letter-spacing="1" fill="url(#goldText)">SiLapor</text>
+    </g>
+    <rect x="116" y="340" width="190" height="6" rx="3" fill="url(#goldStroke)"/>
+    <circle cx="324" cy="343" r="5" fill="#FFD700"/>
+
+    <text x="116" y="406" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="500" fill="#FFFFFF" fill-opacity="0.95">Aplikasi Pelaporan Android</text>
+    <text x="116" y="448" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="500" fill="#FFE9A8" fill-opacity="0.92">dengan REST API PHP &amp; MySQL</text>
+
+    <!-- Stack chips -->
+    <g font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" fill-opacity="0.9">
+      <rect x="112" y="480" width="252" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.05" stroke="url(#goldStroke)" stroke-opacity="0.45"/>
+      <text x="238" y="508" text-anchor="middle">Android · Kotlin + Retrofit</text>
+      <rect x="376" y="480" width="214" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.05" stroke="url(#goldStroke)" stroke-opacity="0.45"/>
+      <text x="483" y="508" text-anchor="middle">Backend · PHP Native</text>
+      <rect x="602" y="480" width="170" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.05" stroke="url(#goldStroke)" stroke-opacity="0.45"/>
+      <text x="687" y="508" text-anchor="middle">MySQL Database</text>
+    </g>
+    <text x="116" y="562" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="5" fill="#FFD700" fill-opacity="0.55">REST · JSON · BEARER TOKEN</text>
+
+    <!-- Phone illustration -->
+    <g filter="url(#cardShadow)">
+      <rect x="1112" y="196" width="296" height="544" rx="44" fill="url(#glass)" stroke="url(#goldStroke)" stroke-opacity="0.6" stroke-width="2"/>
+    </g>
+    <rect x="1128" y="214" width="264" height="508" rx="32" fill="#3B0C10" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <rect x="1128" y="214" width="264" height="92" rx="32" fill="#5E1414"/>
+    <rect x="1128" y="270" width="264" height="36" fill="#5E1414"/>
+    <circle cx="1154" cy="256" r="5" fill="#FFD700"/>
+    <text x="1170" y="264" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">SiLapor</text>
+
+    <g>
+      <rect x="1146" y="330" width="228" height="70" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="1162" y="350" width="168" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
+      <rect x="1162" y="370" width="118" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.25"/>
+
+      <rect x="1146" y="416" width="228" height="70" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="1162" y="436" width="148" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
+      <rect x="1162" y="456" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.25"/>
+
+      <rect x="1146" y="502" width="228" height="70" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="1162" y="522" width="176" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
+      <rect x="1162" y="542" width="132" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.25"/>
+    </g>
+
+    <rect x="1146" y="596" width="228" height="46" rx="12" fill="url(#goldText)"/>
+    <text x="1260" y="625" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#3B0C10">Buat Laporan</text>
+    <rect x="1206" y="686" width="108" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+
+    <!-- Bearer badge -->
+    <g filter="url(#cardShadow)">
+      <rect x="1306" y="246" width="150" height="40" rx="20" fill="url(#glassCard)" stroke="url(#goldStroke)" stroke-opacity="0.65"/>
+    </g>
+    <g fill="none" stroke="#FFD700" stroke-width="2">
+      <rect x="1322" y="262" width="12" height="10" rx="2.5" fill="#FFD700"/>
+      <path d="M1325 262V258a3 3 0 0 1 6 0v4"/>
+    </g>
+    <text x="1344" y="272" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">Bearer Token</text>
+
+    <!-- Endpoint card -->
+    <g filter="url(#cardShadow)">
+      <rect x="866" y="150" width="330" height="92" rx="16" fill="url(#glassCard)" stroke="url(#goldStroke)" stroke-opacity="0.4"/>
+    </g>
+    <rect x="866" y="150" width="5" height="92" rx="2.5" fill="url(#goldStroke)"/>
+    <rect x="886" y="172" width="64" height="32" rx="8" fill="url(#goldText)"/>
+    <text x="918" y="193" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A0F12">POST</text>
+    <text x="966" y="193" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="16" fill="#FFFFFF">/user/login.php</text>
+    <text x="886" y="222" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#FFFFFF" fill-opacity="0.55">Login · mengembalikan token</text>
+
+    <!-- Response card -->
+    <g filter="url(#cardShadow)">
+      <rect x="700" y="588" width="390" height="156" rx="18" fill="url(#glassCard)" stroke="url(#goldStroke)" stroke-opacity="0.32"/>
+    </g>
+    <rect x="700" y="588" width="5" height="156" rx="2.5" fill="url(#goldStroke)"/>
+    <text x="724" y="618" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3" fill="#FFD700" fill-opacity="0.9">RESPONSE · 200 OK</text>
+    <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14.5">
+      <text x="724" y="648" fill="#FFFFFF" fill-opacity="0.6">{</text>
+      <text x="724" y="672" fill="#FFE08A">  "status"<tspan fill="#FFFFFF" fill-opacity="0.6">: </tspan><tspan fill="#FFFFFF">true</tspan><tspan fill="#FFFFFF" fill-opacity="0.6">,</tspan></text>
+      <text x="724" y="696" fill="#FFE08A">  "token"<tspan fill="#FFFFFF" fill-opacity="0.6">: </tspan><tspan fill="#FFFFFF">"a1b2c3d4…"</tspan></text>
+      <text x="724" y="720" fill="#FFFFFF" fill-opacity="0.6">}</text>
+    </g>
+
+    <!-- Footer -->
+    <line x1="112" y1="760" x2="1488" y2="760" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="116" y="790" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.5" fill="#FFD700" fill-opacity="0.8">DISUSUN OLEH</text>
+    <text x="116" y="824" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#FFFFFF">Abdul Yamin, S.Pd., M.Kom</text>
+
+    <text x="1488" y="790" text-anchor="end" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2.5" fill="#FFD700" fill-opacity="0.85">9 ENDPOINT · 2 GRUP</text>
+    <text x="1488" y="824" text-anchor="end" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.45">EDISI 2026</text>
+  </g>
+
+  <!-- Frame & HUD -->
+  <rect x="20" y="20" width="1560" height="860" rx="30" fill="none" stroke="url(#goldStroke)" stroke-width="2"/>
+  <rect x="34" y="34" width="1532" height="832" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <g fill="none" stroke="#FFD700" stroke-width="2.5" stroke-opacity="0.8">
+    <path d="M58 132V58H132"/>
+    <path d="M1468 58H1542V132"/>
+    <path d="M1542 768V842H1468"/>
+    <path d="M132 842H58V768"/>
+  </g>
+  <g fill="#FFD700" fill-opacity="0.55">
+    <circle cx="58" cy="58" r="3"/>
+    <circle cx="1542" cy="58" r="3"/>
+    <circle cx="1542" cy="842" r="3"/>
+    <circle cx="58" cy="842" r="3"/>
+  </g>
+</svg>
