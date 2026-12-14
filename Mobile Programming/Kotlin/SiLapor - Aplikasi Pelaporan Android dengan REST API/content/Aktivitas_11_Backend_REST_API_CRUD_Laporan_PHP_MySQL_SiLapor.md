@@ -74,11 +74,11 @@ CREATE TABLE laporan (
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_01_phpmyadmin_tabel_laporan.png`
 >
-> ![phpMyAdmin menampilkan tabel laporan dan relasi user_id](assets/screenshots/A11_01_phpmyadmin_tabel_laporan.png)
+> ![phpMyAdmin menampilkan tabel laporan dan relasi user_id](../assets/screenshots/A11_01_phpmyadmin_tabel_laporan.png)
 >
 > *Ambil screenshot: phpMyAdmin menampilkan tabel laporan dan relasi user_id. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_01_phpmyadmin_tabel_laporan.png`.*
 
-> 📎 **Aset:** SQL schema gabungan tersedia di [`assets/db_aplikasi.sql`](assets/db_aplikasi.sql).
+> 📎 **Aset:** SQL schema gabungan tersedia di [`assets/db_aplikasi.sql`](../assets/db_aplikasi.sql).
 
 
 **Keterangan field:**
@@ -435,11 +435,11 @@ Lakukan pengujian berurutan karena endpoint laporan membutuhkan token dari hasil
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_02_postman_create_laporan.png`
 >
-> ![Respons Postman create laporan (laporan/create.php) berhasil](assets/screenshots/A11_02_postman_create_laporan.png)
+> ![Respons Postman create laporan (laporan/create.php) berhasil](../assets/screenshots/A11_02_postman_create_laporan.png)
 >
 > *Ambil screenshot: Respons Postman create laporan (laporan/create.php) berhasil. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_02_postman_create_laporan.png`.*
 
-> 📎 **Aset:** Koleksi Postman [`assets/SiLapor_API.postman_collection.json`](assets/SiLapor_API.postman_collection.json) (folder *Laporan (Aktivitas 11)*), env [`assets/SiLapor_Local.postman_environment.json`](assets/SiLapor_Local.postman_environment.json).
+> 📎 **Aset:** Koleksi Postman [`assets/SiLapor_API.postman_collection.json`](../assets/SiLapor_API.postman_collection.json) (folder *Laporan (Aktivitas 11)*), env [`assets/SiLapor_Local.postman_environment.json`](../assets/SiLapor_Local.postman_environment.json).
 
 
 ### Langkah 4.3: Uji List Laporan
@@ -449,7 +449,7 @@ Lakukan pengujian berurutan karena endpoint laporan membutuhkan token dari hasil
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_03_postman_list_laporan.png`
 >
-> ![Respons Postman list laporan (laporan/list.php)](assets/screenshots/A11_03_postman_list_laporan.png)
+> ![Respons Postman list laporan (laporan/list.php)](../assets/screenshots/A11_03_postman_list_laporan.png)
 >
 > *Ambil screenshot: Respons Postman list laporan (laporan/list.php). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_03_postman_list_laporan.png`.*
 
@@ -461,7 +461,7 @@ Lakukan pengujian berurutan karena endpoint laporan membutuhkan token dari hasil
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_04_postman_detail_laporan.png`
 >
-> ![Respons Postman detail laporan (laporan/detail.php)](assets/screenshots/A11_04_postman_detail_laporan.png)
+> ![Respons Postman detail laporan (laporan/detail.php)](../assets/screenshots/A11_04_postman_detail_laporan.png)
 >
 > *Ambil screenshot: Respons Postman detail laporan (laporan/detail.php). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_04_postman_detail_laporan.png`.*
 
@@ -481,7 +481,7 @@ Lakukan pengujian berurutan karena endpoint laporan membutuhkan token dari hasil
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_05_postman_update_laporan.png`
 >
-> ![Respons Postman update laporan (laporan/update.php)](assets/screenshots/A11_05_postman_update_laporan.png)
+> ![Respons Postman update laporan (laporan/update.php)](../assets/screenshots/A11_05_postman_update_laporan.png)
 >
 > *Ambil screenshot: Respons Postman update laporan (laporan/update.php). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_05_postman_update_laporan.png`.*
 
@@ -499,7 +499,7 @@ Lakukan pengujian berurutan karena endpoint laporan membutuhkan token dari hasil
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A11_06_postman_delete_laporan.png`
 >
-> ![Respons Postman delete laporan (laporan/delete.php)](assets/screenshots/A11_06_postman_delete_laporan.png)
+> ![Respons Postman delete laporan (laporan/delete.php)](../assets/screenshots/A11_06_postman_delete_laporan.png)
 >
 > *Ambil screenshot: Respons Postman delete laporan (laporan/delete.php). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A11_06_postman_delete_laporan.png`.*
 

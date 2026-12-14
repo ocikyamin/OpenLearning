@@ -20,7 +20,6 @@
 - [Struktur Folder](#struktur-folder-api)
 - [Resource Pendukung](#resource-pendukung)
 - [Preview](#preview)
-- [Catatan & Keamanan](#catatan--keamanan)
 
 ## Tentang Project
 **SiLapor** adalah aplikasi pelaporan sederhana berbasis pengguna yang dibangun secara bertahap pada **Aktivitas 8-13**. Project ini mencakup pembuatan backend REST API sendiri dan aplikasi Android sebagai client.
@@ -78,14 +77,16 @@
 
 ## Peta Aktivitas (kerjakan berurutan)
 
+> Semua modul aktivitas tersimpan di folder [`content/`](content/).
+
 | Aktivitas | Fokus | Prasyarat |
 |---|---|---|
-| [Aktivitas 8: Backend REST API Autentikasi (PHP & MySQL)](Aktivitas_08_Backend_REST_API_Autentikasi_PHP_MySQL_SiLapor.md) | DB `users` + API `user/*` (register/login/profile/logout) + uji Postman | XAMPP, editor PHP |
-| [Aktivitas 9: Setup Proyek Android SiLapor & Koneksi API Autentikasi](Aktivitas_09_Android_Setup_Koneksi_API_Autentikasi_SiLapor.md) | Setup project SiLapor, Gradle/theme/manifest, resource splash, Retrofit `network/` | Aktivitas 8 |
-| [Aktivitas 10: Implementasi UI & Sesi Autentikasi Android SiLapor](Aktivitas_10_Android_UI_Sesi_Autentikasi_SiLapor.md) | Splash + Register/Login/Home/Logout + sesi SharedPreferences | Aktivitas 8–9 |
-| [Aktivitas 11: Backend REST API CRUD Laporan (PHP & MySQL)](Aktivitas_11_Backend_REST_API_CRUD_Laporan_PHP_MySQL_SiLapor.md) | Tabel `laporan` + `auth.php` + API `laporan/*` + uji Postman | Aktivitas 8 |
-| [Aktivitas 12: Setup Fitur Laporan Android SiLapor (Model, Endpoint, & Daftar Laporan)](Aktivitas_12_Android_Setup_Daftar_Laporan_SiLapor.md) | Model/endpoint laporan Retrofit + tombol Home + RecyclerView daftar laporan | Aktivitas 8–11 |
-| [Aktivitas 13: Form Tambah/Ubah & Detail/Hapus Laporan Android SiLapor](Aktivitas_13_Android_Form_Detail_Laporan_SiLapor.md) | Form tambah/ubah, detail/hapus, manifest, uji CRUD end-to-end | Aktivitas 8–12 |
+| [Aktivitas 8: Backend REST API Autentikasi (PHP & MySQL)](content/Aktivitas_08_Backend_REST_API_Autentikasi_PHP_MySQL_SiLapor.md) | DB `users` + API `user/*` (register/login/profile/logout) + uji Postman | XAMPP, editor PHP |
+| [Aktivitas 9: Setup Proyek Android SiLapor & Koneksi API Autentikasi](content/Aktivitas_09_Android_Setup_Koneksi_API_Autentikasi_SiLapor.md) | Setup project SiLapor, Gradle/theme/manifest, resource splash, Retrofit `network/` | Aktivitas 8 |
+| [Aktivitas 10: Implementasi UI & Sesi Autentikasi Android SiLapor](content/Aktivitas_10_Android_UI_Sesi_Autentikasi_SiLapor.md) | Splash + Register/Login/Home/Logout + sesi SharedPreferences | Aktivitas 8–9 |
+| [Aktivitas 11: Backend REST API CRUD Laporan (PHP & MySQL)](content/Aktivitas_11_Backend_REST_API_CRUD_Laporan_PHP_MySQL_SiLapor.md) | Tabel `laporan` + `auth.php` + API `laporan/*` + uji Postman | Aktivitas 8 |
+| [Aktivitas 12: Setup Fitur Laporan Android SiLapor (Model, Endpoint, & Daftar Laporan)](content/Aktivitas_12_Android_Setup_Daftar_Laporan_SiLapor.md) | Model/endpoint laporan Retrofit + tombol Home + RecyclerView daftar laporan | Aktivitas 8–11 |
+| [Aktivitas 13: Form Tambah/Ubah & Detail/Hapus Laporan Android SiLapor](content/Aktivitas_13_Android_Form_Detail_Laporan_SiLapor.md) | Form tambah/ubah, detail/hapus, manifest, uji CRUD end-to-end | Aktivitas 8–12 |
 
 ## Struktur Folder API
 
@@ -158,10 +159,3 @@ Base URL: `http://localhost/api-android/` (lokal) / `http://10.0.2.2/api-android
 | <img src="assets/mockups/M07_form_tambah.png" width="240" alt="Form tambah laporan"> | <img src="assets/mockups/M09_detail_laporan.png" width="240" alt="Detail laporan"> | <img src="assets/mockups/M10_konfirmasi_hapus.png" width="240" alt="Dialog konfirmasi hapus"> |
 
 Mockup lengkap (termasuk form ubah): [`assets/mockups/`](assets/mockups/).
-
-## Catatan & Keamanan
-- Konfigurasi ini untuk **pembelajaran/lokal** (XAMPP + HTTP cleartext).
-- Password disimpan dengan `password_hash()`; jangan simpan plain-text password.
-- Endpoint laporan memvalidasi Bearer token dan membatasi akses berdasarkan `user_id`.
-- Jika header `Authorization` hilang di Apache, tambahkan `.htaccess` (lihat Aktivitas 8/11).
-- Ikuti urutan Aktivitas 8-13; error merah sementara pada Aktivitas 9 normal sampai Aktivitas 10 selesai.

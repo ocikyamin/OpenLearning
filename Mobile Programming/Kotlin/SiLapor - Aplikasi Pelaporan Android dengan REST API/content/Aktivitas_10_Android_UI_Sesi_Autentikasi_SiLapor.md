@@ -115,7 +115,7 @@ class MainActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A10_01_splash_screen_silapor.png`
 >
-> ![Splash screen SiLapor maroon dengan logo PNG dan ring loading emas-putih berputar](assets/screenshots/A10_01_splash_screen_silapor.png)
+> ![Splash screen SiLapor maroon dengan logo PNG dan ring loading emas-putih berputar](../assets/screenshots/A10_01_splash_screen_silapor.png)
 >
 > *Ambil screenshot: Splash screen SiLapor maroon dengan logo PNG dan ring loading emas-putih berputar. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A10_01_splash_screen_silapor.png`.*
 
@@ -260,7 +260,7 @@ class RegisterActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A10_02_register_akun.png`
 >
-> ![Halaman register akun SiLapor](assets/screenshots/A10_02_register_akun.png)
+> ![Halaman register akun SiLapor](../assets/screenshots/A10_02_register_akun.png)
 >
 > *Ambil screenshot: Halaman register akun SiLapor. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A10_02_register_akun.png`.*
 
@@ -397,7 +397,7 @@ class LoginActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A10_03_login_berhasil.png`
 >
-> ![Halaman login SiLapor / proses login berhasil](assets/screenshots/A10_03_login_berhasil.png)
+> ![Halaman login SiLapor / proses login berhasil](../assets/screenshots/A10_03_login_berhasil.png)
 >
 > *Ambil screenshot: Halaman login SiLapor / proses login berhasil. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A10_03_login_berhasil.png`.*
 
@@ -508,13 +508,13 @@ class HomeActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A10_04_home_profil.png`
 >
-> ![Halaman profil menampilkan data user dari API](assets/screenshots/A10_04_home_profil.png)
+> ![Halaman profil menampilkan data user dari API](../assets/screenshots/A10_04_home_profil.png)
 >
 > *Ambil screenshot: Halaman profil menampilkan data user dari API. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A10_04_home_profil.png`.*
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A10_05_logout_kembali_login.png`
 >
-> ![Setelah logout kembali ke halaman login](assets/screenshots/A10_05_logout_kembali_login.png)
+> ![Setelah logout kembali ke halaman login](../assets/screenshots/A10_05_logout_kembali_login.png)
 >
 > *Ambil screenshot: Setelah logout kembali ke halaman login. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A10_05_logout_kembali_login.png`.*
 

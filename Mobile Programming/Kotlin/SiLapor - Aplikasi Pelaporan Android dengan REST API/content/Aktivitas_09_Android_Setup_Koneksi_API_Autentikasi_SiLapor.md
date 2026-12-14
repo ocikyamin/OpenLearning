@@ -99,13 +99,13 @@ Aktivitas 9 adalah lanjutan langsung dari **Aktivitas 8** (dan rangkaian Aktivit
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A09_01_android_project_structure.png`
 >
-> ![Struktur project SiLapor di Android Studio](assets/screenshots/A09_01_android_project_structure.png)
+> ![Struktur project SiLapor di Android Studio](../assets/screenshots/A09_01_android_project_structure.png)
 >
 > *Ambil screenshot: Struktur project SiLapor di Android Studio. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A09_01_android_project_structure.png`.*
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A09_02_gradle_sync_sukses.png`
 >
-> ![Gradle Sync selesai tanpa error](assets/screenshots/A09_02_gradle_sync_sukses.png)
+> ![Gradle Sync selesai tanpa error](../assets/screenshots/A09_02_gradle_sync_sukses.png)
 >
 > *Ambil screenshot: Gradle Sync selesai tanpa error. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A09_02_gradle_sync_sukses.png`.*
 
@@ -327,7 +327,7 @@ object RetrofitClient {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A09_03_folder_network_retrofit.png`
 >
-> ![Package network berisi ApiModels.kt ApiService.kt RetrofitClient.kt](assets/screenshots/A09_03_folder_network_retrofit.png)
+> ![Package network berisi ApiModels.kt ApiService.kt RetrofitClient.kt](../assets/screenshots/A09_03_folder_network_retrofit.png)
 >
 > *Ambil screenshot: Package network berisi ApiModels.kt ApiService.kt RetrofitClient.kt. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A09_03_folder_network_retrofit.png`.*
 

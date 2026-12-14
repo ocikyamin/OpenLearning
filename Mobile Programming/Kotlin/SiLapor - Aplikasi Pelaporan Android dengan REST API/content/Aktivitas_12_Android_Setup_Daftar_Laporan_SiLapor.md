@@ -285,7 +285,7 @@ class HomeActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A12_01_home_tombol_lihat_laporan.png`
 >
-> ![Halaman Home/profil menampilkan tombol Lihat Laporan](assets/screenshots/A12_01_home_tombol_lihat_laporan.png)
+> ![Halaman Home/profil menampilkan tombol Lihat Laporan](../assets/screenshots/A12_01_home_tombol_lihat_laporan.png)
 >
 > *Ambil screenshot: Halaman Home/profil menampilkan tombol Lihat Laporan. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A12_01_home_tombol_lihat_laporan.png`.*
 
@@ -631,13 +631,13 @@ Buka `AndroidManifest.xml`, lalu tambahkan 3 activity berikut di dalam `<applica
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A12_02_list_laporan.png`
 >
-> ![Daftar laporan tampil di RecyclerView](assets/screenshots/A12_02_list_laporan.png)
+> ![Daftar laporan tampil di RecyclerView](../assets/screenshots/A12_02_list_laporan.png)
 >
 > *Ambil screenshot: Daftar laporan tampil di RecyclerView. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A12_02_list_laporan.png`.*
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A12_03_list_laporan_kosong.png`
 >
-> ![Kondisi daftar laporan kosong (Belum ada laporan)](assets/screenshots/A12_03_list_laporan_kosong.png)
+> ![Kondisi daftar laporan kosong (Belum ada laporan)](../assets/screenshots/A12_03_list_laporan_kosong.png)
 >
 > *Ambil screenshot: Kondisi daftar laporan kosong (Belum ada laporan). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A12_03_list_laporan_kosong.png`.*
 

@@ -233,13 +233,13 @@ class FormLaporanActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A13_01_form_tambah_laporan.png`
 >
-> ![Form tambah laporan (mode Tambah)](assets/screenshots/A13_01_form_tambah_laporan.png)
+> ![Form tambah laporan (mode Tambah)](../assets/screenshots/A13_01_form_tambah_laporan.png)
 >
 > *Ambil screenshot: Form tambah laporan (mode Tambah). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A13_01_form_tambah_laporan.png`.*
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A13_03_form_ubah_laporan.png`
 >
-> ![Form ubah laporan (mode Ubah, data terisi)](assets/screenshots/A13_03_form_ubah_laporan.png)
+> ![Form ubah laporan (mode Ubah, data terisi)](../assets/screenshots/A13_03_form_ubah_laporan.png)
 >
 > *Ambil screenshot: Form ubah laporan (mode Ubah, data terisi). Simpan/timpa file dengan nama yang sama di `assets/screenshots/A13_03_form_ubah_laporan.png`.*
 
@@ -466,13 +466,13 @@ class DetailLaporanActivity : AppCompatActivity() {
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A13_02_detail_laporan.png`
 >
-> ![Halaman detail laporan](assets/screenshots/A13_02_detail_laporan.png)
+> ![Halaman detail laporan](../assets/screenshots/A13_02_detail_laporan.png)
 >
 > *Ambil screenshot: Halaman detail laporan. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A13_02_detail_laporan.png`.*
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A13_04_konfirmasi_hapus_laporan.png`
 >
-> ![Dialog konfirmasi hapus laporan](assets/screenshots/A13_04_konfirmasi_hapus_laporan.png)
+> ![Dialog konfirmasi hapus laporan](../assets/screenshots/A13_04_konfirmasi_hapus_laporan.png)
 >
 > *Ambil screenshot: Dialog konfirmasi hapus laporan. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A13_04_konfirmasi_hapus_laporan.png`.*
 
@@ -540,7 +540,7 @@ Pastikan backend Aktivitas 11 aktif (`XAMPP` Apache+MySQL, endpoint laporan bisa
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A13_05_hasil_akhir_crud.png`
 >
-> ![Hasil akhir daftar laporan setelah uji CRUD berhasil](assets/screenshots/A13_05_hasil_akhir_crud.png)
+> ![Hasil akhir daftar laporan setelah uji CRUD berhasil](../assets/screenshots/A13_05_hasil_akhir_crud.png)
 >
 > *Ambil screenshot: Hasil akhir daftar laporan setelah uji CRUD berhasil. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A13_05_hasil_akhir_crud.png`.*
 

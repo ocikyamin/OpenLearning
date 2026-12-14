@@ -76,11 +76,11 @@ CREATE TABLE users (
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A08_01_phpmyadmin_tabel_users.png`
 >
-> ![phpMyAdmin menampilkan database db_aplikasi dan struktur tabel users](assets/screenshots/A08_01_phpmyadmin_tabel_users.png)
+> ![phpMyAdmin menampilkan database db_aplikasi dan struktur tabel users](../assets/screenshots/A08_01_phpmyadmin_tabel_users.png)
 >
 > *Ambil screenshot: phpMyAdmin menampilkan database db_aplikasi dan struktur tabel users. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A08_01_phpmyadmin_tabel_users.png`.*
 
-> 📎 **Aset:** SQL schema tersedia di [`assets/db_aplikasi.sql`](assets/db_aplikasi.sql). Koleksi Postman: [`assets/SiLapor_API.postman_collection.json`](assets/SiLapor_API.postman_collection.json) (folder *Auth (Aktivitas 8)*).
+> 📎 **Aset:** SQL schema tersedia di [`assets/db_aplikasi.sql`](../assets/db_aplikasi.sql). Koleksi Postman: [`assets/SiLapor_API.postman_collection.json`](../assets/SiLapor_API.postman_collection.json) (folder *Auth (Aktivitas 8)*).
 
 
 ### Langkah 1.2: Menyiapkan Folder Proyek API
@@ -323,7 +323,7 @@ Pastikan Apache & MySQL di XAMPP aktif, lalu uji secara berurutan:
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A08_02_postman_register.png`
 >
-> ![Respons Postman Register (user/register.php) berhasil](assets/screenshots/A08_02_postman_register.png)
+> ![Respons Postman Register (user/register.php) berhasil](../assets/screenshots/A08_02_postman_register.png)
 >
 > *Ambil screenshot: Respons Postman Register (user/register.php) berhasil. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A08_02_postman_register.png`.*
 
@@ -334,7 +334,7 @@ Pastikan Apache & MySQL di XAMPP aktif, lalu uji secara berurutan:
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A08_03_postman_login_token.png`
 >
-> ![Respons Postman Login (user/login.php) menampilkan token](assets/screenshots/A08_03_postman_login_token.png)
+> ![Respons Postman Login (user/login.php) menampilkan token](../assets/screenshots/A08_03_postman_login_token.png)
 >
 > *Ambil screenshot: Respons Postman Login (user/login.php) menampilkan token. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A08_03_postman_login_token.png`.*
 
@@ -344,7 +344,7 @@ Pastikan Apache & MySQL di XAMPP aktif, lalu uji secara berurutan:
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A08_04_postman_profile.png`
 >
-> ![Respons Postman Profile (user/profile.php) dengan Bearer token](assets/screenshots/A08_04_postman_profile.png)
+> ![Respons Postman Profile (user/profile.php) dengan Bearer token](../assets/screenshots/A08_04_postman_profile.png)
 >
 > *Ambil screenshot: Respons Postman Profile (user/profile.php) dengan Bearer token. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A08_04_postman_profile.png`.*
 
@@ -354,7 +354,7 @@ Pastikan Apache & MySQL di XAMPP aktif, lalu uji secara berurutan:
 
 > 📸 **Screenshot (tempel gambar asli di sini):** `assets/screenshots/A08_05_postman_logout.png`
 >
-> ![Respons Postman Logout (user/logout.php) berhasil](assets/screenshots/A08_05_postman_logout.png)
+> ![Respons Postman Logout (user/logout.php) berhasil](../assets/screenshots/A08_05_postman_logout.png)
 >
 > *Ambil screenshot: Respons Postman Logout (user/logout.php) berhasil. Simpan/timpa file dengan nama yang sama di `assets/screenshots/A08_05_postman_logout.png`.*
 

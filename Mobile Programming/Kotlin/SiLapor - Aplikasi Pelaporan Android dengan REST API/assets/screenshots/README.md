@@ -4,7 +4,7 @@ Folder ini berisi screenshot bukti hasil akhir tiap aktivitas.
 Status file `.png` saat ini:
 
 - **A10, A12, A13 (UI Android):** berisi **mockup** dari [`assets/mockups/`](../mockups/) — hanya ilustrasi, belum bukti pengerjaan.
-- **A08, A09, A11 (Postman/phpMyAdmin/IDE):** masih **placeholder** (penanda nama file).
+- **A08, A09, A11 (Postman/phpMyAdmin/IDE):** masih **placeholder** (penanda nama file), kecuali `A08_01_phpmyadmin_tabel_users.png` yang sudah berisi screenshot asli.
 
 Ganti **semua** file dengan screenshot asli saat aktivitas sudah lolos uji.
 
