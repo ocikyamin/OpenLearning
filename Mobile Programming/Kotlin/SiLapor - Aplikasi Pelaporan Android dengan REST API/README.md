@@ -134,19 +134,30 @@ Base URL: `http://localhost/api-android/` (lokal) / `http://10.0.2.2/api-android
 
 ## Resource Pendukung
 - [`api-spec/README.md`](api-spec/README.md) - dokumentasi API spec (endpoint, request/response, auth)
+- [`assets/mockups/`](assets/mockups/) - mockup UI untuk Preview (10 layar)
+- [`assets/generate_mockups.py`](assets/generate_mockups.py) - generator mockup (`python3 assets/generate_mockups.py`)
 - [`assets/db_aplikasi.sql`](assets/db_aplikasi.sql) - schema database (`users`, `laporan`)
 - [`assets/SiLapor_API.postman_collection.json`](assets/SiLapor_API.postman_collection.json) - Postman collection
 - [`assets/SiLapor_Local.postman_environment.json`](assets/SiLapor_Local.postman_environment.json) - Postman environment
 - [`assets/screenshots/`](assets/screenshots/README.md) - checklist screenshot aktivitas
 
 ## Preview
-| Splash | Login | Profil/Home |
-|---|---|---|
-| ![Splash](assets/screenshots/A10_01_splash_screen_silapor.png) | ![Login](assets/screenshots/A10_03_login_berhasil.png) | ![Home](assets/screenshots/A10_04_home_profil.png) |
 
-| Daftar Laporan | Form Laporan | Detail Laporan |
+> Gambar di bawah adalah **mockup UI** (bukan screenshot asli). Bukti screenshot aktivitas ada di [`assets/screenshots/`](assets/screenshots/README.md).
+
+| Splash | Register | Login |
 |---|---|---|
-| ![List](assets/screenshots/A12_02_list_laporan.png) | ![Form](assets/screenshots/A13_01_form_tambah_laporan.png) | ![Detail](assets/screenshots/A13_02_detail_laporan.png) |
+| <img src="assets/mockups/M01_splash.png" width="240" alt="Splash screen SiLapor"> | <img src="assets/mockups/M02_register.png" width="240" alt="Halaman register"> | <img src="assets/mockups/M03_login.png" width="240" alt="Halaman login"> |
+
+| Profil/Home | Daftar Laporan | Daftar Kosong |
+|---|---|---|
+| <img src="assets/mockups/M04_home_profil.png" width="240" alt="Halaman profil pengguna"> | <img src="assets/mockups/M05_daftar_laporan.png" width="240" alt="Daftar laporan"> | <img src="assets/mockups/M06_daftar_kosong.png" width="240" alt="Daftar laporan kosong"> |
+
+| Form Tambah | Detail Laporan | Konfirmasi Hapus |
+|---|---|---|
+| <img src="assets/mockups/M07_form_tambah.png" width="240" alt="Form tambah laporan"> | <img src="assets/mockups/M09_detail_laporan.png" width="240" alt="Detail laporan"> | <img src="assets/mockups/M10_konfirmasi_hapus.png" width="240" alt="Dialog konfirmasi hapus"> |
+
+Mockup lengkap (termasuk form ubah): [`assets/mockups/`](assets/mockups/).
 
 ## Catatan & Keamanan
 - Konfigurasi ini untuk **pembelajaran/lokal** (XAMPP + HTTP cleartext).

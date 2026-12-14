@@ -1,7 +1,12 @@
 # Screenshots Hasil Akhir: SiLapor (Aktivitas 8–13)
 
 Folder ini berisi screenshot bukti hasil akhir tiap aktivitas.
-File `.png` di folder ini saat ini adalah **placeholder** (penanda nama file). Ganti dengan screenshot asli saat aktivitas sudah lolos uji.
+Status file `.png` saat ini:
+
+- **A10, A12, A13 (UI Android):** berisi **mockup** dari [`assets/mockups/`](../mockups/) — hanya ilustrasi, belum bukti pengerjaan.
+- **A08, A09, A11 (Postman/phpMyAdmin/IDE):** masih **placeholder** (penanda nama file).
+
+Ganti **semua** file dengan screenshot asli saat aktivitas sudah lolos uji.
 
 ## Cara pakai
 1. Jalankan langkah pada aktivitas sampai checklist lolos.
