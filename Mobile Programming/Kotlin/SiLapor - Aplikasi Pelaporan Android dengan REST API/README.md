@@ -18,7 +18,6 @@
 - [Ringkasan API](#ringkasan-api)
 - [Peta Aktivitas](#peta-aktivitas)
 - [Struktur Folder](#struktur-folder-api)
-- [Resource Pendukung](#resource-pendukung)
 - [Preview](#preview)
 
 ## Tentang Project
@@ -117,30 +116,8 @@
    - Jalankan aplikasi di emulator/device.
 
 ## Ringkasan API
-Base URL: `http://localhost/api-android/` (lokal) / `http://10.0.2.2/api-android/` (emulator)
 
-| Method | Endpoint | Auth | Keterangan |
-|---|---|:---:|---|
-| POST | `/user/register.php` | - | Register (`nama,email,password`) |
-| POST | `/user/login.php` | - | Login, mengembalikan token |
-| GET | `/user/profile.php` | Bearer | Profil user dari token |
-| POST | `/user/logout.php` | Bearer | Logout (hapus token server) |
-| POST | `/laporan/create.php` | Bearer | Tambah laporan |
-| GET | `/laporan/list.php` | Bearer | Daftar laporan milik user |
-| GET | `/laporan/detail.php?id=` | Bearer | Detail laporan |
-| POST | `/laporan/update.php` | Bearer | Ubah laporan |
-| POST | `/laporan/delete.php` | Bearer | Hapus laporan |
-
-> Spec lengkap (endpoint, request/response, auth): [`api-spec/README.md`](api-spec/README.md). Detail pembahasan ada di Aktivitas 8 & 11.
-
-## Resource Pendukung
-- [`api-spec/README.md`](api-spec/README.md) - dokumentasi API spec (endpoint, request/response, auth)
-- [`assets/mockups/`](assets/mockups/) - mockup UI untuk Preview (10 layar)
-- [`assets/generate_mockups.py`](assets/generate_mockups.py) - generator mockup (`python3 assets/generate_mockups.py`)
-- [`assets/db_aplikasi.sql`](assets/db_aplikasi.sql) - schema database (`users`, `laporan`)
-- [`assets/SiLapor_API.postman_collection.json`](assets/SiLapor_API.postman_collection.json) - Postman collection
-- [`assets/SiLapor_Local.postman_environment.json`](assets/SiLapor_Local.postman_environment.json) - Postman environment
-- [`assets/screenshots/`](assets/screenshots/README.md) - checklist screenshot aktivitas
+<img src="assets/images/Ringkasan_API_SiLapor.png" width="100%" alt="Infografis ringkasan endpoint SiLapor API">
 
 ## Preview
 
@@ -158,4 +135,10 @@ Base URL: `http://localhost/api-android/` (lokal) / `http://10.0.2.2/api-android
 |---|---|---|
 | <img src="assets/mockups/M07_form_tambah.png" width="240" alt="Form tambah laporan"> | <img src="assets/mockups/M09_detail_laporan.png" width="240" alt="Detail laporan"> | <img src="assets/mockups/M10_konfirmasi_hapus.png" width="240" alt="Dialog konfirmasi hapus"> |
 
-Mockup lengkap (termasuk form ubah): [`assets/mockups/`](assets/mockups/).
+---
+
+<div align="center">
+
+**Author:** Abdul Yamin, S.Pd., M.Kom
+
+</div>
