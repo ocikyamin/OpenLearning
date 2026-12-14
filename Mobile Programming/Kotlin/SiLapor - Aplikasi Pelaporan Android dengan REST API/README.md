@@ -130,10 +130,10 @@ Base URL: `http://localhost/api-android/` (lokal) / `http://10.0.2.2/api-android
 | POST | `/laporan/update.php` | Bearer | Ubah laporan |
 | POST | `/laporan/delete.php` | Bearer | Hapus laporan |
 
-> Spec lengkap (OpenAPI 3.0.3): [`api-spec/openapi.yaml`](api-spec/openapi.yaml). Detail pembahasan ada di Aktivitas 8 & 11.
+> Spec lengkap (endpoint, request/response, auth): [`api-spec/README.md`](api-spec/README.md). Detail pembahasan ada di Aktivitas 8 & 11.
 
 ## Resource Pendukung
-- [`api-spec/openapi.yaml`](api-spec/openapi.yaml) - OpenAPI 3.0.3 spec (API contract)
+- [`api-spec/README.md`](api-spec/README.md) - dokumentasi API spec (endpoint, request/response, auth)
 - [`assets/db_aplikasi.sql`](assets/db_aplikasi.sql) - schema database (`users`, `laporan`)
 - [`assets/SiLapor_API.postman_collection.json`](assets/SiLapor_API.postman_collection.json) - Postman collection
 - [`assets/SiLapor_Local.postman_environment.json`](assets/SiLapor_Local.postman_environment.json) - Postman environment
