@@ -1,0 +1,525 @@
+openapi: 3.0.3
+info:
+  title: SiLapor API
+  version: 1.0.0
+  description: |
+    REST API untuk aplikasi SiLapor (praktikum pemrograman mobile).
+    Backend: PHP Native + MySQL (`db_aplikasi`).
+
+    Autentikasi menggunakan Bearer token yang didapat dari endpoint login.
+    Endpoint laporan hanya mengembalikan/memproses data milik user pemilik token.
+  contact:
+    name: SiLapor Practicum
+
+servers:
+  - url: http://localhost/api-android
+    description: Local XAMPP
+  - url: http://10.0.2.2/api-android
+    description: Android Emulator (akses localhost host)
+
+tags:
+  - name: Auth
+    description: Autentikasi user
+  - name: Laporan
+    description: CRUD laporan milik user (wajib Bearer token)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+      description: Token didapat dari response login (`data.token` / `token`).
+
+  schemas:
+    BasicResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Operasi berhasil
+      required: [status, message]
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: Terjadi kesalahan
+      required: [status, message]
+
+    RegisterRequest:
+      type: object
+      properties:
+        nama:
+          type: string
+          example: Budi
+        email:
+          type: string
+          format: email
+          example: budi@mail.com
+        password:
+          type: string
+          format: password
+          example: "123456"
+      required: [nama, email, password]
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: budi@mail.com
+        password:
+          type: string
+          format: password
+          example: "123456"
+      required: [email, password]
+
+    LoginResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Login berhasil
+        token:
+          type: string
+          nullable: true
+          example: 1a2b3c4d5e6f...
+      required: [status, message]
+
+    UserData:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nama:
+          type: string
+          example: Budi
+        email:
+          type: string
+          format: email
+          example: budi@mail.com
+      required: [id, nama, email]
+
+    ProfileResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/UserData'
+      required: [status, data]
+
+    Laporan:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        user_id:
+          type: integer
+          example: 1
+        judul:
+          type: string
+          example: Laporan Praktikum 1
+        isi:
+          type: string
+          example: Hari ini berhasil membuat API laporan.
+        tanggal:
+          type: string
+          format: date
+          example: "2026-04-01"
+      required: [id, user_id, judul, isi, tanggal]
+
+    LaporanCreateRequest:
+      type: object
+      properties:
+        judul:
+          type: string
+          example: Laporan Praktikum 1
+        isi:
+          type: string
+          example: Hari ini berhasil membuat API laporan.
+        tanggal:
+          type: string
+          format: date
+          nullable: true
+          description: Opsional. Jika kosong, server mengisi tanggal hari ini.
+          example: "2026-04-01"
+      required: [judul, isi]
+
+    LaporanUpdateRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        judul:
+          type: string
+          example: Laporan Praktikum 1 (Revisi)
+        isi:
+          type: string
+          example: Isi laporan diperbarui.
+        tanggal:
+          type: string
+          format: date
+          example: "2026-04-02"
+      required: [id, judul, isi, tanggal]
+
+    LaporanDeleteRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+      required: [id]
+
+    LaporanDataResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Laporan berhasil dibuat
+        data:
+          $ref: '#/components/schemas/Laporan'
+      required: [status, message, data]
+
+    LaporanListResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Data laporan berhasil diambil
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Laporan'
+      required: [status, message, data]
+
+paths:
+  /user/register.php:
+    post:
+      tags: [Auth]
+      summary: Register user baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: Registrasi berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasicResponse'
+              example:
+                status: true
+                message: Registrasi berhasil, silakan login
+        '400':
+          description: Input tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Email sudah terdaftar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                status: false
+                message: Email sudah terdaftar
+        '500':
+          description: Kesalahan server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /user/login.php:
+    post:
+      tags: [Auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: Input tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Password salah
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+              example:
+                status: false
+                message: Password salah
+                token: null
+        '404':
+          description: Email tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+              example:
+                status: false
+                message: Email tidak ditemukan
+                token: null
+
+  /user/profile.php:
+    get:
+      tags: [Auth]
+      summary: Ambil profil user login
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Profil ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileResponse'
+        '401':
+          description: Token tidak valid / tidak ada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /user/logout.php:
+    post:
+      tags: [Auth]
+      summary: Logout user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasicResponse'
+              example:
+                status: true
+                message: Berhasil logout
+
+  /laporan/create.php:
+    post:
+      tags: [Laporan]
+      summary: Buat laporan baru
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LaporanCreateRequest'
+      responses:
+        '201':
+          description: Laporan berhasil dibuat
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaporanDataResponse'
+        '400':
+          description: Input tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Gagal membuat laporan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /laporan/list.php:
+    get:
+      tags: [Laporan]
+      summary: Ambil daftar laporan milik user login
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Daftar laporan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaporanListResponse'
+        '401':
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /laporan/detail.php:
+    get:
+      tags: [Laporan]
+      summary: Ambil detail laporan
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: ID laporan milik user login
+      responses:
+        '200':
+          description: Detail laporan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LaporanDataResponse'
+        '400':
+          description: ID tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Laporan tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /laporan/update.php:
+    post:
+      tags: [Laporan]
+      summary: Ubah laporan
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LaporanUpdateRequest'
+      responses:
+        '200':
+          description: Laporan diperbarui
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasicResponse'
+              example:
+                status: true
+                message: Laporan berhasil diperbarui
+        '400':
+          description: Input tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Laporan tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Gagal memperbarui laporan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /laporan/delete.php:
+    post:
+      tags: [Laporan]
+      summary: Hapus laporan
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LaporanDeleteRequest'
+      responses:
+        '200':
+          description: Laporan dihapus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasicResponse'
+              example:
+                status: true
+                message: Laporan berhasil dihapus
+        '400':
+          description: ID tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Laporan tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

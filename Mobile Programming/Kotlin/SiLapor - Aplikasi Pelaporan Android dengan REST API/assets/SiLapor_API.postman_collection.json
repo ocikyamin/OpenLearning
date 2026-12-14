@@ -1,0 +1,255 @@
+{
+  "info": {
+    "_postman_id": "b7d4b1a2-0f2b-4d2a-9f3a-silapor-0001",
+    "name": "SiLapor API (Aktivitas 8 & 11)",
+    "description": "Koleksi Postman untuk API SiLapor.\n\nBase URL default: http://localhost/api-android\n\nUrutan pakai:\n1. Jalankan Auth > Register (sekali)\n2. Jalankan Auth > Login (token otomatis tersimpan ke variable `token`)\n3. Jalankan endpoint Profile/Laporan (pakai Bearer token)\n4. Jalankan Logout jika selesai",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost/api-android", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth (Aktivitas 8)",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi\",\n  \"email\": \"budi@mail.com\",\n  \"password\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/user/register.php",
+              "host": ["{{base_url}}"],
+              "path": ["user", "register.php"]
+            },
+            "description": "Mendaftarkan user baru. Password akan di-hash di server."
+          },
+          "response": [
+            {
+              "name": "Sukses",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Budi\",\n  \"email\": \"budi@mail.com\",\n  \"password\": \"123456\"\n}" },
+                "url": { "raw": "{{base_url}}/user/register.php", "host": ["{{base_url}}"], "path": ["user", "register.php"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"status\": true,\n  \"message\": \"Registrasi berhasil, silakan login\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var json = {};",
+                  "try { json = pm.response.json(); } catch (e) {}",
+                  "",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "  pm.environment.set('token', json.token);",
+                  "  pm.test('Token tersimpan', function () {",
+                  "    pm.expect(pm.collectionVariables.get('token')).to.not.eql('');",
+                  "  });",
+                  "} else {",
+                  "  pm.test('Token ada di response', function () {",
+                  "    pm.expect(json.token).to.be.a('string');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@mail.com\",\n  \"password\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/user/login.php",
+              "host": ["{{base_url}}"],
+              "path": ["user", "login.php"]
+            },
+            "description": "Login user. Jika berhasil, token akan otomatis disimpan ke variable `token` (collection & environment)."
+          },
+          "response": [
+            {
+              "name": "Sukses",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"email\": \"budi@mail.com\",\n  \"password\": \"123456\"\n}" },
+                "url": { "raw": "{{base_url}}/user/login.php", "host": ["{{base_url}}"], "path": ["user", "login.php"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"status\": true,\n  \"message\": \"Login berhasil\",\n  \"token\": \"<token-hex>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/profile.php",
+              "host": ["{{base_url}}"],
+              "path": ["user", "profile.php"]
+            },
+            "description": "Mengambil profil user berdasarkan token Bearer."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/logout.php",
+              "host": ["{{base_url}}"],
+              "path": ["user", "logout.php"]
+            },
+            "description": "Logout user (menghapus token di server)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Laporan (Aktivitas 11)",
+      "item": [
+        {
+          "name": "Create Laporan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"Laporan Praktikum 1\",\n  \"isi\": \"Hari ini berhasil membuat API laporan.\",\n  \"tanggal\": \"2026-04-01\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/laporan/create.php",
+              "host": ["{{base_url}}"],
+              "path": ["laporan", "create.php"]
+            },
+            "description": "Membuat laporan baru. Field `tanggal` opsional (default: tanggal hari ini, format YYYY-MM-DD)."
+          },
+          "response": []
+        },
+        {
+          "name": "List Laporan",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/list.php",
+              "host": ["{{base_url}}"],
+              "path": ["laporan", "list.php"]
+            },
+            "description": "Mengambil semua laporan milik user yang sedang login."
+          },
+          "response": []
+        },
+        {
+          "name": "Detail Laporan",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/laporan/detail.php?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["laporan", "detail.php"],
+              "query": [
+                { "key": "id", "value": "1", "description": "ID laporan milik user login" }
+              ]
+            },
+            "description": "Mengambil detail 1 laporan berdasarkan id (hanya milik user login)."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Laporan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"judul\": \"Laporan Praktikum 1 (Revisi)\",\n  \"isi\": \"Isi laporan diperbarui.\",\n  \"tanggal\": \"2026-04-02\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/laporan/update.php",
+              "host": ["{{base_url}}"],
+              "path": ["laporan", "update.php"]
+            },
+            "description": "Memperbarui laporan milik user login. Semua field wajib diisi."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Laporan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/laporan/delete.php",
+              "host": ["{{base_url}}"],
+              "path": ["laporan", "delete.php"]
+            },
+            "description": "Menghapus laporan milik user login berdasarkan id."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
