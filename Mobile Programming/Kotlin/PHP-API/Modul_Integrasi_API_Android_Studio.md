@@ -1,18 +1,33 @@
 # MODUL PRAKTIKUM PEMROGRAMAN MOBILE
-## Membangun Aplikasi Autentikasi Android (Kotlin & XML) dengan REST API PHP & MySQL
+## Integrasi REST API PHP ke Aplikasi Android (Kotlin & XML)
 
 ---
 
 ### A. Tujuan Praktikum
-Setelah menyelesaikan modul praktikum ini, mahasiswa diharapkan mampu:
-1. Merancang database MySQL dan membuat REST API sederhana menggunakan PHP Native (Register, Login, Get Profile, dan Logout).
+Setelah menyelesaikan modul ini, mahasiswa diharapkan mampu:
+1. Menghubungkan aplikasi Android (Kotlin & XML) dengan REST API PHP menggunakan library **Retrofit** dan **Kotlin Coroutines**.
 2. Mengimplementasikan **SplashScreen API** resmi Android untuk pengecekan sesi pengguna secara otomatis.
-3. Menghubungkan aplikasi Android (Kotlin & XML) dengan server backend menggunakan library **Retrofit** dan **Kotlin Coroutines**.
-4. Mengelola penyimpanan sesi pengguna secara lokal menggunakan **SharedPreferences**.
+3. Mengelola penyimpanan sesi pengguna secara lokal menggunakan **SharedPreferences** (login, profil, logout).
 
 ---
 
-### B. Alur Kerja Aplikasi (Arsitektur Sistem)
+### B. Prasyarat
+* Backend dari modul **Pembuatan REST API Autentikasi dengan PHP & MySQL** (`Modul_API_Auth_PHP_MySQL.md`) sudah selesai dan berjalan.
+* XAMPP (Apache & MySQL) aktif, endpoint dapat diakses di: `http://localhost/api_android/`.
+* Tabel `users` pada database `db_aplikasi` sudah dibuat.
+
+**Kontrak endpoint yang digunakan:**
+
+| Fungsi | Method | Endpoint | Header | Body |
+|---|---|---|---|---|
+| Register | POST | `register.php` | - | `nama, email, password` |
+| Login | POST | `login.php` | - | `email, password` |
+| Profil | GET | `profile.php` | `Authorization: Bearer <token>` | - |
+| Logout | POST | `logout.php` | `Authorization: Bearer <token>` | - |
+
+---
+
+### C. Alur Kerja Aplikasi (Arsitektur Sistem)
 ```text
 [Buka Aplikasi] 
        │
@@ -34,224 +49,14 @@ Setelah menyelesaikan modul praktikum ini, mahasiswa diharapkan mampu:
 
 ---
 
-### C. Alat dan Bahan
+### D. Alat dan Bahan
 * **Android Studio** (Versi terbaru dengan SDK Android minimal API 24 / Nougat).
-* **XAMPP** (Apache & MySQL).
 * **Emulator Android** atau **Perangkat Android Fisik** (dengan kabel data USB).
-* **Text Editor** (VS Code / Sublime Text / Notepad++ untuk menulis kode PHP).
+* **XAMPP** aktif sebagai server backend.
 
 ---
 
-## BAGIAN 1: Pembuatan Database & Backend REST API (PHP & MySQL)
-
-Sebelum membuat aplikasi Android, kita perlu menyiapkan server lokal yang bertugas menyimpan data pengguna dan memvalidasi proses autentikasi.
-
-### Langkah 1.1: Membuat Database dan Tabel MySQL
-1. Buka **XAMPP Control Panel**, klik **Start** pada modul **Apache** dan **MySQL**.
-2. Buka browser, lalu akses alamat: `http://localhost/phpmyadmin`
-3. Klik menu **New** (Baru) di sebelah kiri, buat database dengan nama **`db_aplikasi`**, lalu klik **Create**.
-4. Pilih database `db_aplikasi`, klik tab **SQL**, salin dan jalankan perintah SQL berikut:
-
-```sql
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    token VARCHAR(255) NULL
-);
-```
-
-### Langkah 1.2: Menyiapkan Folder Proyek API
-Buka folder instalasi XAMPP di komputer Anda (umumnya di `C:\xampp\htdocs\`), lalu buat folder baru bernama **`api_android`**. Di dalam folder tersebut, buatlah **5 file PHP** berikut ini.
-
-### Langkah 1.3: Membuat File Koneksi (`koneksi.php`)
-File ini bertugas menghubungkan PHP ke database MySQL dan mengatur format respon menjadi JSON.
-
-```php
-<?php
-header("Content-Type: application/json; charset=UTF-8");
-
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "db_aplikasi";
-
-$conn = mysqli_connect($host, $user, $pass, $db);
-
-if (!$conn) {
-    http_response_code(500);
-    echo json_encode([
-        "status" => false,
-        "message" => "Koneksi database gagal: " . mysqli_connect_error()
-    ]);
-    exit;
-}
-?>
-```
-
-### Langkah 1.4: Membuat Endpoint Register (`register.php`)
-File ini menerima data pendaftaran pengguna baru, mengenkripsi password menggunakan `password_hash()`, dan menyimpannya ke database.
-
-```php
-<?php
-require_once 'koneksi.php';
-
-$json = file_get_contents('php://input');
-$data = json_decode($json, true);
-
-$nama     = trim($data['nama'] ?? '');
-$email    = trim($data['email'] ?? '');
-$password = trim($data['password'] ?? '');
-
-if (empty($nama) || empty($email) || empty($password)) {
-    http_response_code(400);
-    echo json_encode(["status" => false, "message" => "Semua kolom wajib diisi"]);
-    exit;
-}
-
-// Cek apakah email sudah terdaftar
-$cek = $conn->prepare("SELECT id FROM users WHERE email = ?");
-$cek->bind_param("s", $email);
-$cek->execute();
-if ($cek->get_result()->num_rows > 0) {
-    http_response_code(409);
-    echo json_encode(["status" => false, "message" => "Email sudah terdaftar"]);
-    exit;
-}
-
-// Enkripsi password dan simpan data
-$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-$stmt = $conn->prepare("INSERT INTO users (nama, email, password) VALUES (?, ?, ?)");
-$stmt->bind_param("sss", $nama, $email, $hashedPassword);
-
-if ($stmt->execute()) {
-    echo json_encode(["status" => true, "message" => "Registrasi berhasil, silakan login"]);
-} else {
-    http_response_code(500);
-    echo json_encode(["status" => false, "message" => "Gagal mendaftarkan akun"]);
-}
-?>
-```
-
-### Langkah 1.5: Membuat Endpoint Login (`login.php`)
-File ini memverifikasi email dan password. Jika valid, server akan membuat **Token Unik** sebagai kunci sesi pengguna.
-
-```php
-<?php
-require_once 'koneksi.php';
-
-$json = file_get_contents('php://input');
-$data = json_decode($json, true);
-
-$email    = trim($data['email'] ?? '');
-$password = trim($data['password'] ?? '');
-
-if (empty($email) || empty($password)) {
-    http_response_code(400);
-    echo json_encode(["status" => false, "message" => "Email dan password wajib diisi", "token" => null]);
-    exit;
-}
-
-$stmt = $conn->prepare("SELECT id, password FROM users WHERE email = ?");
-$stmt->bind_param("s", $email);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($row = $result->fetch_assoc()) {
-    if (password_verify($password, $row['password'])) {
-        $token = bin2hex(random_bytes(32));
-
-        $update = $conn->prepare("UPDATE users SET token = ? WHERE id = ?");
-        $update->bind_param("si", $token, $row['id']);
-        $update->execute();
-
-        echo json_encode([
-            "status" => true,
-            "message" => "Login berhasil",
-            "token" => $token
-        ]);
-    } else {
-        http_response_code(401);
-        echo json_encode(["status" => false, "message" => "Password salah", "token" => null]);
-    }
-} else {
-    http_response_code(404);
-    echo json_encode(["status" => false, "message" => "Email tidak ditemukan", "token" => null]);
-}
-?>
-```
-
-### Langkah 1.6: Membuat Endpoint Ambil Data Profil (`profile.php`)
-File ini membaca header `Authorization: Bearer <token>` dari aplikasi Android untuk mengambil data profil pengguna yang sedang login.
-
-```php
-<?php
-require_once 'koneksi.php';
-
-$headers = getallheaders();
-$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-
-$token = '';
-if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
-    $token = $matches[1];
-}
-
-if (empty($token)) {
-    http_response_code(401);
-    echo json_encode(["status" => false, "data" => null]);
-    exit;
-}
-
-$stmt = $conn->prepare("SELECT id, nama, email FROM users WHERE token = ?");
-$stmt->bind_param("s", $token);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($user = $result->fetch_assoc()) {
-    echo json_encode([
-        "status" => true,
-        "data" => [
-            "id" => (int)$user['id'],
-            "nama" => $user['nama'],
-            "email" => $user['email']
-        ]
-    ]);
-} else {
-    http_response_code(401);
-    echo json_encode(["status" => false, "data" => null]);
-}
-?>
-```
-
-### Langkah 1.7: Membuat Endpoint Logout (`logout.php`)
-File ini menghapus token pengguna di database saat tombol Logout ditekan.
-
-```php
-<?php
-require_once 'koneksi.php';
-
-$headers = getallheaders();
-$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-
-$token = '';
-if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
-    $token = $matches[1];
-}
-
-if (!empty($token)) {
-    $stmt = $conn->prepare("UPDATE users SET token = NULL WHERE token = ?");
-    $stmt->bind_param("s", $token);
-    $stmt->execute();
-}
-
-echo json_encode(["status" => true, "message" => "Berhasil logout"]);
-?>
-```
-
----
-
-## BAGIAN 2: Konfigurasi Proyek Android Studio
+## BAGIAN 1: Konfigurasi Proyek Android Studio
 
 1. Buka **Android Studio**, pilih **New Project** ➔ **Empty Views Activity**.
 2. Isi konfigurasi berikut:
@@ -261,7 +66,7 @@ echo json_encode(["status" => true, "message" => "Berhasil logout"]);
    * **Minimum SDK:** `API 24 (Android 7.0)`
 3. Klik **Finish** dan tunggu proses *Gradle Build* selesai.
 
-### Langkah 2.1: Menambahkan Dependensi (`build.gradle.kts` Module :app)
+### Langkah 1.1: Menambahkan Dependensi (`build.gradle.kts` Module :app)
 Buka file **Gradle Scripts > build.gradle.kts (Module :app)**, tambahkan kode berikut di dalam blok `dependencies`, lalu klik **Sync Now**:
 
 ```kotlin
@@ -279,7 +84,7 @@ dependencies {
 }
 ```
 
-### Langkah 2.2: Mengatur Tema Splash Screen (`res/values/themes.xml`)
+### Langkah 1.2: Mengatur Tema Splash Screen (`res/values/themes.xml`)
 Buka file **app > res > values > themes > themes.xml**, lalu ubah isinya menjadi seperti berikut:
 
 ```xml
@@ -296,7 +101,7 @@ Buka file **app > res > values > themes > themes.xml**, lalu ubah isinya menjadi
 </resources>
 ```
 
-### Langkah 2.3: Mengatur Izin Internet & Activity (`AndroidManifest.xml`)
+### Langkah 1.3: Mengatur Izin Internet & Activity (`AndroidManifest.xml`)
 Buka file **app > manifests > AndroidManifest.xml**, tambahkan izin internet (`INTERNET`), atribut `usesCleartextTraffic="true"` (agar diizinkan mengakses server lokal `http://`), dan daftarkan seluruh halaman Activity:
 
 ```xml
@@ -333,10 +138,10 @@ Buka file **app > manifests > AndroidManifest.xml**, tambahkan izin internet (`I
 
 ---
 
-## BAGIAN 3: Membangun Layer Jaringan (Retrofit)
+## BAGIAN 2: Membangun Layer Jaringan (Retrofit)
 Klik kanan pada package `com.example.aplikasiauth` di folder `app > java`, pilih **New > Package**, lalu beri nama **`network`**. Buatlah **3 file Kotlin** di dalam package `network` tersebut.
 
-### Langkah 3.1: Membuat Model Data (`network/ApiModels.kt`)
+### Langkah 2.1: Membuat Model Data (`network/ApiModels.kt`)
 ```kotlin
 package com.example.aplikasiauth.network
 
@@ -353,7 +158,7 @@ data class UserProfileResponse(val status: Boolean, val data: UserData?)
 data class UserData(val id: Int, val nama: String, val email: String)
 ```
 
-### Langkah 3.2: Membuat Interface Endpoint (`network/ApiService.kt`)
+### Langkah 2.2: Membuat Interface Endpoint (`network/ApiService.kt`)
 ```kotlin
 package com.example.aplikasiauth.network
 
@@ -378,7 +183,7 @@ interface ApiService {
 }
 ```
 
-### Langkah 3.3: Membuat Konfigurasi Koneksi (`network/RetrofitClient.kt`)
+### Langkah 2.3: Membuat Konfigurasi Koneksi (`network/RetrofitClient.kt`)
 > **Catatan Penting:**
 > * Jika menggunakan **Emulator Android**, gunakan alamat `http://10.0.2.2/api_android/`.
 > * Jika menggunakan **HP Fisik**, pastikan HP dan Laptop terhubung ke Wi-Fi yang sama, cek IP Laptop melalui CMD (`ipconfig`), lalu ganti `10.0.2.2` dengan IP Laptop (contoh: `http://192.168.1.10/api_android/`).
@@ -404,9 +209,9 @@ object RetrofitClient {
 
 ---
 
-## BAGIAN 4: Pembuatan Antarmuka (XML) & Logika Aplikasi (Kotlin)
+## BAGIAN 3: Pembuatan Antarmuka (XML) & Logika Aplikasi (Kotlin)
 
-### Langkah 4.1: Halaman Splash Screen & Cek Sesi (`MainActivity.kt`)
+### Langkah 3.1: Halaman Splash Screen & Cek Sesi (`MainActivity.kt`)
 Buka file `MainActivity.kt` yang sudah tersedia, lalu ganti seluruh isinya dengan kode berikut:
 
 ```kotlin
@@ -443,7 +248,7 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-### Langkah 4.2: Halaman Register (`activity_register.xml` & `RegisterActivity.kt`)
+### Langkah 3.2: Halaman Register (`activity_register.xml` & `RegisterActivity.kt`)
 1. Klik kanan pada `res > layout`, pilih **New > Layout Resource File**, beri nama **`activity_register.xml`**, lalu isi dengan kode berikut:
 
 ```xml
@@ -578,7 +383,7 @@ class RegisterActivity : AppCompatActivity() {
 }
 ```
 
-### Langkah 4.3: Halaman Login (`activity_login.xml` & `LoginActivity.kt`)
+### Langkah 3.3: Halaman Login (`activity_login.xml` & `LoginActivity.kt`)
 1. Buat file layout **`res/layout/activity_login.xml`**:
 
 ```xml
@@ -708,7 +513,7 @@ class LoginActivity : AppCompatActivity() {
 }
 ```
 
-### Langkah 4.4: Halaman Utama & Logout (`activity_home.xml` & `HomeActivity.kt`)
+### Langkah 3.4: Halaman Utama & Logout (`activity_home.xml` & `HomeActivity.kt`)
 1. Buat file layout **`res/layout/activity_home.xml`**:
 
 ```xml
@@ -802,9 +607,7 @@ class HomeActivity : AppCompatActivity() {
                 val userData = response.body()?.data
 
                 if (response.isSuccessful && userData != null) {
-                    tvHasilData.text = "ID Pengguna: ${userData.id}
-Nama: ${userData.nama}
-Email: ${userData.email}"
+                    tvHasilData.text = "ID Pengguna: ${userData.id}\nNama: ${userData.nama}\nEmail: ${userData.email}"
                 } else {
                     tvHasilData.text = "Sesi tidak valid. Silakan login ulang."
                 }
@@ -818,7 +621,7 @@ Email: ${userData.email}"
 
 ---
 
-## BAGIAN 5: Lembar Pengujian Praktikum (Testing Checklist)
+## BAGIAN 4: Lembar Pengujian Praktikum (Testing Checklist)
 Lakukan pengujian berurutan di bawah ini untuk memastikan seluruh fitur berjalan dengan baik:
 
 | **No** | **Skenario Pengujian** | **Langkah Pengujian** | **Hasil yang Diharapkan** | **Status (✓)** |
