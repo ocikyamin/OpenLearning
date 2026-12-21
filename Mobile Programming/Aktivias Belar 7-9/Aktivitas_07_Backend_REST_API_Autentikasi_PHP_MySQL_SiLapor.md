@@ -70,14 +70,7 @@ CREATE TABLE users (
 );
 ```
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_07/A07_01_phpmyadmin_tabel_users.png`
->
-> ![phpMyAdmin menampilkan database db_aplikasi dan struktur tabel users](assets/gambar/Aktivitas_07/A07_01_phpmyadmin_tabel_users.png)
->
-> *Ambil screenshot: phpMyAdmin menampilkan database db_aplikasi dan struktur tabel users. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_07/A07_01_phpmyadmin_tabel_users.png`.*
-
 > 📎 **Aset:** SQL schema tersedia di [`assets/db_aplikasi.sql`](../assets/db_aplikasi.sql). Koleksi Postman: [`assets/SiLapor_API.postman_collection.json`](../assets/SiLapor_API.postman_collection.json) (folder *Auth (Aktivitas 7)*).
-
 
 #### Langkah 7.1.2 Menyiapkan folder proyek API
 Buka folder instalasi XAMPP di komputer Anda (umumnya di `C:\xampp\htdocs\`), lalu buat folder baru bernama **`api-android`**.
@@ -317,43 +310,18 @@ Pastikan Apache & MySQL di XAMPP aktif, lalu uji secara berurutan:
    - `POST http://localhost/api-android/user/register.php`
    - Body (raw JSON): `{"nama":"Budi","email":"budi@mail.com","password":"123456"}`
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_07/A07_02_postman_register.png`
->
-> ![Respons Postman Register (user/register.php) berhasil](assets/gambar/Aktivitas_07/A07_02_postman_register.png)
->
-> *Ambil screenshot: Respons Postman Register (user/register.php) berhasil. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_07/A07_02_postman_register.png`.*
-
 2. **Login**
    - `POST http://localhost/api-android/user/login.php`
    - Body: `{"email":"budi@mail.com","password":"123456"}`
    - Salin nilai `token` dari respon.
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_07/A07_03_postman_login_token.png`
->
-> ![Respons Postman Login (user/login.php) menampilkan token](assets/gambar/Aktivitas_07/A07_03_postman_login_token.png)
->
-> *Ambil screenshot: Respons Postman Login (user/login.php) menampilkan token. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_07/A07_03_postman_login_token.png`.*
-
 3. **Profile**
    - `GET http://localhost/api-android/user/profile.php`
    - Header: `Authorization: Bearer <token>`
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_07/A07_04_postman_profile.png`
->
-> ![Respons Postman Profile (user/profile.php) dengan Bearer token](assets/gambar/Aktivitas_07/A07_04_postman_profile.png)
->
-> *Ambil screenshot: Respons Postman Profile (user/profile.php) dengan Bearer token. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_07/A07_04_postman_profile.png`.*
-
 4. **Logout**
    - `POST http://localhost/api-android/user/logout.php`
    - Header: `Authorization: Bearer <token>`
-
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_07/A07_05_postman_logout.png`
->
-> ![Respons Postman Logout (user/logout.php) berhasil](assets/gambar/Aktivitas_07/A07_05_postman_logout.png)
->
-> *Ambil screenshot: Respons Postman Logout (user/logout.php) berhasil. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_07/A07_05_postman_logout.png`.*
-
 
 Jika keempat endpoint merespon sesuai tabel di atas, backend autentikasi siap digunakan.
 

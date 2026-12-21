@@ -90,19 +90,8 @@ Aktivitas ini menyiapkan sisi klien Android yang akan memakai endpoint autentika
    * **Minimum SDK:** `API 24 (Android 7.0)`
 3. Klik **Finish** dan tunggu proses *Gradle Build* selesai.
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_08/A08_01_android_project_structure.png`
 >
-> ![Struktur project SiLapor di Android Studio](assets/gambar/Aktivitas_08/A08_01_android_project_structure.png)
 >
-> *Ambil screenshot: Struktur project SiLapor di Android Studio. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_08/A08_01_android_project_structure.png`.*
-
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_08/A08_02_gradle_sync_sukses.png`
->
-> ![Gradle Sync selesai tanpa error](assets/gambar/Aktivitas_08/A08_02_gradle_sync_sukses.png)
-![alt text](image.png)
->
-> *Ambil screenshot: Gradle Sync selesai tanpa error. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_08/A08_02_gradle_sync_sukses.png`.*
-
 
 #### Langkah 8.1.1 Menambahkan dependensi (`build.gradle.kts` Module :app)
 Buka file **Gradle Scripts > build.gradle.kts (Module :app)**, tambahkan kode berikut di dalam blok `dependencies`, lalu klik **Sync Now**:
@@ -319,15 +308,7 @@ object RetrofitClient {
 }
 ```
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_08/A08_03_folder_network_retrofit.png`
->
-> ![Package network berisi ApiModels.kt ApiService.kt RetrofitClient.kt](assets/gambar/Aktivitas_08/A08_03_folder_network_retrofit.png)
->
-> *Ambil screenshot: Package network berisi ApiModels.kt ApiService.kt RetrofitClient.kt. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_08/A08_03_folder_network_retrofit.png`.*
-
-
 ---
-
 
 ### Lanjutan
 Setup project dan layer jaringan autentikasi sudah siap. Lanjutkan ke **[Aktivitas 9: Implementasi UI & Sesi Autentikasi Android SiLapor](Aktivitas_09_Android_UI_Sesi_Autentikasi_SiLapor.md)** untuk membuat splash screen, halaman register/login, profil, logout, dan pengujian sesi.

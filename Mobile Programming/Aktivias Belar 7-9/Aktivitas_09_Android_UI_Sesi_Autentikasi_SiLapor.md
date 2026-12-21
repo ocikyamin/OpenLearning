@@ -138,13 +138,6 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_09/A09_01_splash_screen_silapor.png`
->
-> ![Splash screen SiLapor maroon dengan logo PNG dan ring loading emas-putih berputar](assets/gambar/Aktivitas_09/A09_01_splash_screen_silapor.png)
->
-> *Ambil screenshot: Splash screen SiLapor maroon dengan logo PNG dan ring loading emas-putih berputar. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_09/A09_01_splash_screen_silapor.png`.*
-
-
 #### Langkah 9.2 Halaman register (`activity_register.xml` & `RegisterActivity.kt`)
 1. Klik kanan pada `res > layout`, pilih **New > Layout Resource File**, beri nama **`activity_register.xml`**, lalu isi dengan kode berikut:
 
@@ -244,7 +237,6 @@ class RegisterActivity : AppCompatActivity() {
             finish()
         }
 
-
         btnRegister.setOnClickListener {
             val nama = etNama.text.toString().trim()
             val email = etEmail.text.toString().trim()
@@ -282,12 +274,6 @@ class RegisterActivity : AppCompatActivity() {
 ```
 
 #### Langkah 9.3 Halaman login (`activity_login.xml` & `LoginActivity.kt`)
-
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_09/A09_02_register_akun.png`
->
-> ![Halaman register akun SiLapor](assets/gambar/Aktivitas_09/A09_02_register_akun.png)
->
-> *Ambil screenshot: Halaman register akun SiLapor. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_09/A09_02_register_akun.png`.*
 
 1. Buat file layout **`res/layout/activity_login.xml`**:
 
@@ -420,12 +406,6 @@ class LoginActivity : AppCompatActivity() {
 
 #### Langkah 9.4 Halaman utama/profil dan logout (`activity_home.xml` & `HomeActivity.kt`)
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_09/A09_03_login_berhasil.png`
->
-> ![Halaman login SiLapor / proses login berhasil](assets/gambar/Aktivitas_09/A09_03_login_berhasil.png)
->
-> *Ambil screenshot: Halaman login SiLapor / proses login berhasil. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_09/A09_03_login_berhasil.png`.*
-
 1. Buat file layout **`res/layout/activity_home.xml`**:
 
 ```xml
@@ -531,19 +511,6 @@ class HomeActivity : AppCompatActivity() {
 }
 ```
 
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_09/A09_04_home_profil.png`
->
-> ![Halaman profil menampilkan data user dari API](assets/gambar/Aktivitas_09/A09_04_home_profil.png)
->
-> *Ambil screenshot: Halaman profil menampilkan data user dari API. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_09/A09_04_home_profil.png`.*
-
-> 📸 **Screenshot (tempel gambar asli di sini):** `assets/gambar/Aktivitas_09/A09_05_logout_kembali_login.png`
->
-> ![Setelah logout kembali ke halaman login](assets/gambar/Aktivitas_09/A09_05_logout_kembali_login.png)
->
-> *Ambil screenshot: Setelah logout kembali ke halaman login. Simpan/timpa file dengan nama yang sama di `assets/gambar/Aktivitas_09/A09_05_logout_kembali_login.png`.*
-
-
 ---
 
 ### 9.5 Pengujian autentikasi
@@ -571,7 +538,6 @@ RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 ```
 
 ---
-
 
 ### Lanjutan
 Fitur autentikasi SiLapor sudah berjalan. Lanjutkan ke **[Aktivitas 10: Backend REST API CRUD Laporan (PHP & MySQL)](Aktivitas_10_Backend_REST_API_CRUD_Laporan_PHP_MySQL_SiLapor.md)** untuk menyiapkan API laporan, lalu ke **Aktivitas 11 dan 12** untuk integrasi CRUD laporan di Android.
