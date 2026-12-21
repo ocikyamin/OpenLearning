@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="510" fill="#FFFFFF"/>
+  <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">5 operasi CRUD &#8596; kontrak endpoint</text>
+
+  <!-- header tabel -->
+  <rect x="40" y="70" width="190" height="40" fill="#1E3A8A"/>
+  <rect x="230" y="70" width="170" height="40" fill="#1E3A8A"/>
+  <rect x="400" y="70" width="320" height="40" fill="#1E3A8A"/>
+  <rect x="720" y="70" width="240" height="40" fill="#1E3A8A"/>
+  <text x="135" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Operasi CRUD</text>
+  <text x="315" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Metode HTTP</text>
+  <text x="560" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Endpoint</text>
+  <text x="840" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Status respons</text>
+
+  <!-- baris 1: CREATE -->
+  <rect x="40" y="110" width="190" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="230" y="110" width="170" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="400" y="110" width="320" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="720" y="110" width="240" height="56" fill="#F0FDF4" stroke="#94A3B8"/>
+  <text x="135" y="143" text-anchor="middle" font-size="13" fill="#0F172A">CREATE &#8212; tambah</text>
+  <text x="315" y="143" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#1D4ED8">POST</text>
+  <text x="560" y="143" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">/api/laporan</text>
+  <text x="840" y="143" text-anchor="middle" font-size="13" fill="#166534">201 / 200 &#183; sukses</text>
+
+  <!-- baris 2: READ daftar -->
+  <rect x="40" y="166" width="190" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="230" y="166" width="170" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="400" y="166" width="320" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="720" y="166" width="240" height="56" fill="#F0FDF4" stroke="#94A3B8"/>
+  <text x="135" y="199" text-anchor="middle" font-size="13" fill="#0F172A">READ &#8212; daftar</text>
+  <text x="315" y="199" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#1D4ED8">GET</text>
+  <text x="560" y="199" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">/api/laporan</text>
+  <text x="840" y="199" text-anchor="middle" font-size="13" fill="#166534">200 &#183; sukses</text>
+
+  <!-- baris 3: READ satu -->
+  <rect x="40" y="222" width="190" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="230" y="222" width="170" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="400" y="222" width="320" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="720" y="222" width="240" height="56" fill="#F0FDF4" stroke="#94A3B8"/>
+  <text x="135" y="255" text-anchor="middle" font-size="13" fill="#0F172A">READ &#8212; satu data</text>
+  <text x="315" y="255" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#1D4ED8">GET</text>
+  <text x="560" y="255" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">/api/laporan/{id}</text>
+  <text x="840" y="255" text-anchor="middle" font-size="13" fill="#166534">200 &#183; 404 id tidak ada</text>
+
+  <!-- baris 4: UPDATE -->
+  <rect x="40" y="278" width="190" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="230" y="278" width="170" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="400" y="278" width="320" height="56" fill="#EFF6FF" stroke="#94A3B8"/>
+  <rect x="720" y="278" width="240" height="56" fill="#F0FDF4" stroke="#94A3B8"/>
+  <text x="135" y="311" text-anchor="middle" font-size="13" fill="#0F172A">UPDATE &#8212; ubah</text>
+  <text x="315" y="311" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#1D4ED8">PUT</text>
+  <text x="560" y="311" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">/api/laporan/{id}</text>
+  <text x="840" y="311" text-anchor="middle" font-size="13" fill="#166534">200 &#183; 404 id tidak ada</text>
+
+  <!-- baris 5: DELETE -->
+  <rect x="40" y="334" width="190" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="230" y="334" width="170" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="400" y="334" width="320" height="56" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="720" y="334" width="240" height="56" fill="#F0FDF4" stroke="#94A3B8"/>
+  <text x="135" y="367" text-anchor="middle" font-size="13" fill="#0F172A">DELETE &#8212; hapus</text>
+  <text x="315" y="367" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#B91C1C">DELETE</text>
+  <text x="560" y="367" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">/api/laporan/{id}</text>
+  <text x="840" y="367" text-anchor="middle" font-size="13" fill="#166534">200 &#183; 404 id tidak ada</text>
+
+  <!-- keterangan -->
+  <text x="40" y="424" font-size="13" font-weight="bold" fill="#0F172A">Body POST/PUT: { judul, isi, tanggal } &#8212; judul &#8804; 50 karakter, isi &#8804; 200 karakter, tanggal YYYY-MM-DD.</text>
+  <text x="40" y="450" font-size="13" fill="#334155">Galat 4xx = permintaan tidak valid atau id tidak ditemukan &#8594; aplikasi menampilkan pesan gagal (tanpa berhenti).</text>
+  <text x="40" y="482" font-size="13" font-weight="bold" fill="#1D4ED8">Benang modul: CREATE (Bab 9) &#8594; READ (Bab 10) &#8594; UPDATE + DELETE (Bab 11) &#8212; pola dipakai ulang pada proyek TP-2.</text>
+</svg>

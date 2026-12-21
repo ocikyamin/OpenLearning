@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3.5 L0,7 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">Spinner + ArrayAdapter</text>
+
+  <!-- sumber data -->
+  <rect x="40" y="90" width="220" height="96" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="150" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Sumber data</text>
+  <text x="150" y="146" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1E293B">res/values/arrays.xml</text>
+  <text x="150" y="170" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1E293B">&lt;string-array name="minat"&gt;</text>
+
+  <line x1="260" y1="138" x2="304" y2="138" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- adapter -->
+  <rect x="310" y="90" width="200" height="96" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="410" y="120" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#0F172A">ArrayAdapter</text>
+  <text x="410" y="146" text-anchor="middle" font-size="12" fill="#1E293B">memetakan tiap item</text>
+  <text x="410" y="170" text-anchor="middle" font-size="12" fill="#1E293B">ke tampilan baris (view)</text>
+
+  <line x1="510" y1="138" x2="574" y2="138" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- spinner -->
+  <rect x="580" y="90" width="180" height="96" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="670" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532D">Spinner</text>
+  <text x="670" y="152" text-anchor="middle" font-size="12" fill="#14532D">widget pemilihan</text>
+  <text x="670" y="174" text-anchor="middle" font-size="12" fill="#14532D">(tampilan dropdown)</text>
+
+  <line x1="670" y1="186" x2="670" y2="244" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- spinner tertutup -->
+  <rect x="580" y="250" width="180" height="40" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="598" y="275" font-size="13" fill="#334155">Pilih minat</text>
+  <text x="742" y="275" text-anchor="middle" font-size="13" fill="#334155">&#9662;</text>
+
+  <!-- dropdown terbuka -->
+  <rect x="580" y="300" width="180" height="100" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="581" y="301" width="178" height="33" fill="#DBEAFE"/>
+  <text x="600" y="323" font-size="13" fill="#1E293B">Memasak</text>
+  <text x="600" y="356" font-size="13" fill="#1E293B">Olahraga</text>
+  <text x="600" y="389" font-size="13" fill="#1E293B">Bahasa</text>
+
+  <!-- catatan kiri -->
+  <text x="40" y="264" font-size="13" fill="#334155">&#8226; adapter memakai tampilan baris bawaan</text>
+  <text x="40" y="264" font-size="13" fill="#334155" dy="26">&#8226; tiap item dihasilkan dari sumber data</text>
+  <text x="40" y="264" font-size="13" fill="#334155" dy="52">&#8226; nilai terpilih dibaca pada listener onItemSelected()</text>
+  <text x="40" y="264" font-size="13" fill="#334155" dy="78">&#8226; teks yang tampil di aplikasi disimpan di strings.xml</text>
+
+  <text x="400" y="434" text-anchor="middle" font-size="12" fill="#64748B">contoh isi array: &lt;item&gt;Memasak&lt;/item&gt;, &lt;item&gt;Olahraga&lt;/item&gt;, …</text>
+</svg>

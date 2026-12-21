@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3.5 L0,7 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="720" fill="#FFFFFF"/>
+  <text x="380" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">Daur Hidup Activity</text>
+
+  <!-- urutan utama -->
+  <rect x="140" y="66" width="280" height="44" rx="22" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="280" y="93" text-anchor="middle" font-size="14" fill="#334155">Aplikasi dibuka</text>
+
+  <line x1="280" y1="110" x2="280" y2="140" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="144" width="280" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="280" y="171" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">onCreate() · objek dibuat</text>
+
+  <line x1="280" y1="188" x2="280" y2="218" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="222" width="280" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="280" y="249" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">onStart() · layar mulai tampil</text>
+
+  <line x1="280" y1="266" x2="280" y2="296" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="300" width="280" height="44" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="280" y="327" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#14532D">onResume() · aktif, siap interaksi</text>
+
+  <line x1="280" y1="344" x2="280" y2="374" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="378" width="280" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="280" y="405" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#78350F">onPause() · kehilangan fokus</text>
+
+  <line x1="280" y1="422" x2="280" y2="452" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="456" width="280" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="280" y="483" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">onStop() · tidak terlihat</text>
+
+  <line x1="280" y1="500" x2="280" y2="530" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="534" width="280" height="44" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="280" y="561" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#7F1D1D">onDestroy() · dihancurkan</text>
+
+  <line x1="280" y1="578" x2="280" y2="608" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="140" y="612" width="280" height="44" rx="22" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="280" y="639" text-anchor="middle" font-size="14" fill="#334155">Selesai</text>
+
+  <!-- onResume &#8646; onPause (kembali fokus) -->
+  <polyline points="420,400 452,400 452,322 420,322" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="457" y="368" font-size="11" fill="#475569">kembali fokus</text>
+
+  <!-- onStop &#8594; onRestart &#8594; onStart -->
+  <polyline points="420,478 610,478 610,446" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="450" y="468" font-size="11" fill="#475569">kembali ditampilkan</text>
+
+  <rect x="520" y="400" width="180" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="610" y="427" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#0F172A">onRestart()</text>
+
+  <polyline points="610,400 610,244 420,244" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="616" y="330" font-size="11" fill="#475569">mengulang onStart</text>
+
+  <text x="380" y="700" text-anchor="middle" font-size="12" fill="#64748B">7 callback resmi: onCreate, onStart, onResume, onPause, onStop, onDestroy, onRestart</text>
+</svg>
