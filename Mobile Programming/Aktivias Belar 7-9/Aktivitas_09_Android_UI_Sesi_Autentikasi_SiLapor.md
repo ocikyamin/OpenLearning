@@ -53,12 +53,11 @@ Profil -> Logout API -> hapus token lokal -> Login
 > **Urutan pengerjaan:** Ikuti langkah 9.1 sampai 9.5 secara berurutan. Pastikan nama file dan nama class sama persis dengan yang terdaftar di `AndroidManifest.xml`.
 
 #### Langkah 9.1.1 Layout splash screen (`activity_splash.xml`)
-Buat file layout baru di **`res/layout/`** dengan nama **`activity_splash.xml`** (klik kanan folder `layout` > **New > Layout Resource File**). Pilih **Root element: ConstraintLayout** (atau biarkan, lalu tempel kode berikut), kemudian isi dengan kode:
+Buat file layout baru di **`res/layout/`** dengan nama **`activity_splash.xml`**, lalu isi dengan kode berikut:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#7B1E1E">
@@ -68,29 +67,23 @@ Buat file layout baru di **`res/layout/`** dengan nama **`activity_splash.xml`**
         android:id="@+id/imgLogo"
         android:layout_width="140dp"
         android:layout_height="140dp"
+        android:layout_gravity="center"
         android:contentDescription="Logo aplikasi"
-        android:src="@drawable/logo"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:src="@drawable/logo" />
 
     <!-- Lingkaran loading berputar mengelilingi logo -->
     <ProgressBar
         android:id="@+id/progressLoading"
         android:layout_width="210dp"
         android:layout_height="210dp"
+        android:layout_gravity="center"
         android:indeterminate="true"
-        android:indeterminateDrawable="@drawable/bg_ring_loading"
-        app:layout_constraintBottom_toBottomOf="@id/imgLogo"
-        app:layout_constraintEnd_toEndOf="@id/imgLogo"
-        app:layout_constraintStart_toStartOf="@id/imgLogo"
-        app:layout_constraintTop_toTopOf="@id/imgLogo" />
+        android:indeterminateDrawable="@drawable/bg_ring_loading" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
 ```
 
-> **Penjelasan:** `ImageView` menampilkan logo PNG di tengah layar dengan latar maroon (`#7B1E1E`). `ProgressBar` berukuran lebih besar ditempatkan tepat di atas logo (constraint diikat ke sisi logo) sehingga cincin gradasi emas-putih tampak mengelilingi logo. Atribut `indeterminate="true"` membuat drawable ring berputar otomatis.
+> **Penjelasan:** `FrameLayout` menumpuk komponen di tengah layar. `ImageView` menampilkan logo PNG dengan latar maroon (`#7B1E1E`). `ProgressBar` berukuran lebih besar diletakkan di tengah yang sama sehingga cincin gradasi emas-putih tampak mengelilingi logo. Atribut `indeterminate="true"` membuat drawable ring berputar otomatis.
 
 #### Langkah 9.1.2 Logika splash screen dan cek sesi (`MainActivity.kt`)
 Buka file `MainActivity.kt` yang sudah tersedia, lalu ganti seluruh isinya dengan kode berikut:

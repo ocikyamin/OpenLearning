@@ -111,7 +111,7 @@ dependencies {
 }
 ```
 
-> **Catatan:** Dependency `ConstraintLayout` dan Material biasanya sudah tersedia dari template *Empty Views Activity*. Jika muncul error pada layout, pastikan `implementation("androidx.constraintlayout:constraintlayout:...")` ada di dependencies (gunakan versi yang disarankan Android Studio).
+> **Catatan:** Dependency Material biasanya sudah tersedia dari template *Empty Views Activity*. Layout pada modul ini menggunakan `LinearLayout`/`FrameLayout`/`ScrollView` bawaan Android, sehingga tidak memerlukan dependensi layout tambahan.
 
 #### Langkah 8.1.2 Mengatur tema splash screen (`res/values/themes.xml`)
 Buka file **app > res > values > themes > themes.xml**, lalu ubah isinya menjadi seperti berikut:
