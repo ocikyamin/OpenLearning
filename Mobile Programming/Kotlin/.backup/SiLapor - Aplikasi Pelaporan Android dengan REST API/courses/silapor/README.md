@@ -12,7 +12,33 @@
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Type](https://img.shields.io/badge/Type-Educational_Practicum-0A66C2?style=flat-square)
 
+## Modul Digital
+Dokumen ini juga tersedia sebagai **modul digital interaktif** di [`index.html`](../../index.html): materi Aktivitas 8–13, API Spec, dan panduan screenshot dalam satu aplikasi statis.
+
+- Navigasi modul, daftar isi otomatis, dan deep link per bagian.
+- Pencarian seluruh materi dengan `Ctrl K`, progress belajar, serta mode terang/gelap.
+- Kode dapat disalin, gambar dapat diperbesar, dan modul siap dicetak.
+- Dapat dibuka langsung via `file://` (snapshot) atau di-host di cPanel tanpa Node.js.
+
+### Build & Verifikasi
+```bash
+npm install
+npm run build
+npm run verify
+npm run serve
+```
+`npm run serve` membuka server lokal di `http://localhost:8080/`. Setelah mengubah Markdown, jalankan `npm run build` agar snapshot `assets/module/data.js` ikut diperbarui.
+
+### Deploy ke cPanel
+1. Jalankan `npm run build` lalu `npm run verify` di lokal.
+2. Upload `index.html`, `.htaccess`, `SPEC.md`, `README.md`, folder `content/`, `api-spec/`, dan `assets/` ke `public_html/silapor/`.
+3. Jangan upload `node_modules/`, `.git/`, `package-lock.json`, atau folder `scripts/` (hanya dipakai saat build).
+4. Pastikan HTTPS aktif, lalu buka `https://domain.com/silapor/`.
+
+File `.htaccess` sudah menyetel MIME `.md`/`.woff2`/`.svg`, `Options -Indexes`, cache aset, dan no-cache untuk dokumen Markdown. Tidak ada rewrite URL karena navigasi memakai hash (`#/modul/...`).
+
 ## Daftar Isi
+- [Modul Digital](#modul-digital)
 - [Tentang Project](#tentang-project)
 - [Fitur Utama](#fitur-utama)
 - [Stack Teknologi](#3-stack--teknologi)
