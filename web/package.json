@@ -1,0 +1,15 @@
+{
+  "name": "openlearning-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && node serve.mjs",
+    "test": "npm run build && node check.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "11.13.0",
+    "lenis": "1.3.17",
+    "markdown-it": "15.2.2"
+  }
+}
